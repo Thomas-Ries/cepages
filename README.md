@@ -19,7 +19,22 @@ Vue 3 (composition API) + Vite + Tailwind CSS v4. Aucune autre dépendance.
     npm run preview
 
 Le service worker n'est enregistré qu'en build (`import.meta.env.PROD`).
-Après un déploiement, rouvrir la PWA deux fois pour que le SW se mette à jour.
+## Déploiement — Cloudflare Pages (Direct Upload)
+
+1. Générer les icônes PNG puis builder :
+
+       python3 tools/make_icons.py
+       npm install
+       npm run build
+
+2. Déployer le dossier dist/ :
+
+       npx wrangler pages deploy dist --project-name cepages
+
+   (ou glisser-déposer dist/ sur dash.cloudflare.com → Workers & Pages → Create → Pages → Upload assets)
+
+Après un déploiement, rouvrir la PWA deux fois : le service worker (skipWaiting)
+se met à jour au deuxième lancement.
 
 ## Icônes PNG
 
